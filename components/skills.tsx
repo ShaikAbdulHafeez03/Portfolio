@@ -1,58 +1,49 @@
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
+import { Brain, Layers, Terminal, Wrench } from "lucide-react"
 import { profile } from "@/lib/profile"
+import { Reveal } from "@/components/reveal"
+
+const groups = [
+  { key: "technical", title: "AI, ML & GenAI", icon: Brain, items: profile.skills.technical },
+  { key: "frameworks", title: "Frameworks & Libraries", icon: Layers, items: profile.skills.frameworks },
+  { key: "languages", title: "Languages", icon: Terminal, items: profile.skills.languages },
+  { key: "tools", title: "Cloud, Data & Tools", icon: Wrench, items: profile.skills.tools },
+]
 
 export function Skills() {
-  const groups = [
-    { key: "languages", title: "Languages", items: profile.skills.languages },
-    { key: "frameworks", title: "Frameworks", items: profile.skills.frameworks },
-    { key: "tools", title: "Tools", items: profile.skills.tools },
-    { key: "technical", title: "Technical", items: profile.skills.technical },
-    { key: "editing", title: "Editing", items: profile.skills.editing },
-    { key: "soft", title: "Soft Skills", items: profile.skills.soft },
-  ]
-
   return (
-    <section id="skills" className="py-8 md:py-12">
+    <section id="skills" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 className="text-balance text-2xl font-semibold tracking-tight md:text-3xl">Skills</h2>
-        <Tabs defaultValue="languages" className="mt-6">
-          <TabsList className="flex flex-wrap gap-2 bg-muted/50 p-1">
-            {groups.map((g) => (
-              <TabsTrigger
-                key={g.key}
-                value={g.key}
-                className="data-[state=active]:bg-primary data-[state=active]:text-primary-foreground"
-              >
-                {g.title}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-          {groups.map((g) => (
-            <TabsContent key={g.key} value={g.key}>
-              <Card className="mt-4 card-hover">
-                <CardContent className="flex flex-wrap gap-2 p-4">
-                  {g.items.map((item, i) => (
-                    <Badge
-                      key={item}
-                      variant={i % 3 === 0 ? "secondary" : i % 3 === 1 ? "outline" : "default"}
-                      className={
-                        i % 3 === 0
-                          ? "bg-accent text-accent-foreground"
-                          : i % 3 === 2
-                            ? "bg-primary text-primary-foreground"
-                            : ""
-                      }
-                    >
+        <Reveal className="flex flex-col items-center text-center">
+          <span className="section-label">
+            <Brain className="h-3.5 w-3.5" />
+            Toolbox
+          </span>
+          <h2 className="mt-5 text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            Skills &amp; <span className="gradient-text">technologies</span>
+          </h2>
+        </Reveal>
+
+        <div className="mt-12 grid gap-6 md:grid-cols-2">
+          {groups.map((group, i) => (
+            <Reveal key={group.key} delay={i * 80}>
+              <div className="card-glow h-full rounded-xl border border-border bg-card/70 p-6 backdrop-blur">
+                <div className="flex items-center gap-3">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <group.icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-semibold">{group.title}</h3>
+                </div>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {group.items.map((item) => (
+                    <span key={item} className="skill-chip">
                       {item}
-                    </Badge>
+                    </span>
                   ))}
-                </CardContent>
-              </Card>
-            </TabsContent>
+                </div>
+              </div>
+            </Reveal>
           ))}
-        </Tabs>
+        </div>
       </div>
     </section>
   )

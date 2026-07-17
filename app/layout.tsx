@@ -9,9 +9,9 @@ import { SiteFooter } from "@/components/site-footer"
 import { Suspense } from "react"
 
 export const metadata: Metadata = {
-  title: "Shaik Abdul Hafeez — Portfolio",
+  title: "Shaik Abdul Hafeez | AI Engineer & Founder of Strophic",
   description:
-    "Portfolio of Shaik Abdul Hafeez: Software Engineer specializing in AI agents, multimodal RAG, and full‑stack development.",
+    "Portfolio of Shaik Abdul Hafeez: AI Engineer building Agentic AI systems, RAG architectures, and enterprise LLM applications. Founder of Strophic, an AI consulting and product studio.",
   generator: "v0.app",
 }
 

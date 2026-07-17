@@ -1,38 +1,46 @@
+import { ArrowUpRight, BookOpen } from "lucide-react"
 import { profile } from "@/lib/profile"
+import { Reveal } from "@/components/reveal"
 
 export function Publications() {
   return (
-    <section id="publications" className="py-8 md:py-12">
+    <section id="publications" className="py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4">
-        <h2 className="text-balance text-2xl font-semibold tracking-tight md:text-3xl">
-          <span className="text-primary">Publications</span>
-        </h2>
-        <ul className="mt-6 grid gap-4">
-          {profile.publications.map((p) => (
-            <li
-              key={p.title}
-              className="rounded-lg border p-4 transition-all hover:-translate-y-1 hover:ring-2 hover:ring-accent/30"
-            >
-              <p className="font-medium">{p.title}</p>
-              <p className="text-sm text-muted-foreground">
-                {p.venue} • {p.year}
-              </p>
-              {p.doi ? (
-                <p className="mt-1 text-sm">
-                  DOI:{" "}
-                  <a
-                    className="underline text-accent"
-                    href={`https://doi.org/${p.doi}`}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {p.doi}
-                  </a>
-                </p>
-              ) : null}
-            </li>
+        <Reveal className="flex flex-col items-center text-center">
+          <span className="section-label">
+            <BookOpen className="h-3.5 w-3.5" />
+            Research
+          </span>
+          <h2 className="mt-5 text-balance text-3xl font-bold tracking-tight md:text-4xl">
+            <span className="gradient-text">Publications</span>
+          </h2>
+        </Reveal>
+
+        <div className="mx-auto mt-12 max-w-3xl space-y-5">
+          {profile.publications.map((pub, i) => (
+            <Reveal key={pub.title} delay={i * 100}>
+              <a
+                href={pub.doi ? `https://doi.org/${pub.doi}` : undefined}
+                target="_blank"
+                rel="noreferrer"
+                className="gradient-border card-glow group block border border-transparent p-6"
+              >
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="font-semibold leading-snug">{pub.title}</h3>
+                    <p className="mt-2 text-sm text-muted-foreground">
+                      {pub.venue} · {pub.year}
+                    </p>
+                    {pub.doi ? (
+                      <p className="mt-2 font-mono text-xs text-accent">DOI: {pub.doi}</p>
+                    ) : null}
+                  </div>
+                  <ArrowUpRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                </div>
+              </a>
+            </Reveal>
           ))}
-        </ul>
+        </div>
       </div>
     </section>
   )
