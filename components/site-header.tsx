@@ -23,9 +23,12 @@ export function SiteHeader() {
             href="/"
             className="group flex items-center gap-2 rounded-sm font-semibold tracking-tight focus:outline-none focus:ring-2 focus:ring-primary/40"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-primary/15 font-mono text-sm font-bold text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-              H
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/icon.svg"
+              alt=""
+              className="h-8 w-8 rounded-md transition-transform group-hover:scale-105"
+            />
             <span>Shaik Hafeez</span>
           </Link>
 
