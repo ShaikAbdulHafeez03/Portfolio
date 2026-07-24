@@ -71,6 +71,7 @@ export const profile = {
         name: "TrendCaster Studio",
         status: "Beta",
         tagline: "Discover. Analyze. Create.",
+        link: "https://trendcaster.studio.strophic.in/",
         description:
           "Smart news discovery, real-time trending topics, and AI-powered content generation for a streamlined research and publishing workflow.",
       },
@@ -78,6 +79,7 @@ export const profile = {
         name: "Santa Swap",
         status: "Beta",
         tagline: "Every gift exchange, magical",
+        link: "https://strophic.in/products/santa-swap/",
         description:
           "Intelligent Secret Santa matching with unlimited groups, custom exclusion rules, and secure private exchanges on any device.",
       },
@@ -85,6 +87,7 @@ export const profile = {
         name: "Pastebin",
         status: "Live",
         tagline: "Hassle-free sharing at your fingertips",
+        link: "https://strophic.in/products/pastebin/",
         description:
           "Instant paste creation with syntax highlighting, multiple privacy levels, and optional expiration dates.",
       },
@@ -93,6 +96,7 @@ export const profile = {
       {
         client: "Jumbo Money",
         name: "FinFlow",
+        link: "https://finflow.studio.strophic.in/",
         description:
           "AI-powered financial workspace helping businesses manage expenses, invoices, cash flow, and financial insights from a single platform.",
         tags: ["AI Finance", "Invoicing", "Cash Flow Analytics", "FinTech"],
@@ -100,6 +104,7 @@ export const profile = {
       {
         client: "FinTan",
         name: "SmartLedger",
+        link: "https://smartledger.studio.strophic.in/",
         description:
           "Intelligent ledger management and financial oversight for freelancers and individuals.",
         tags: ["Smart Ledger", "AI", "Freelancer Finance"],
@@ -196,7 +201,7 @@ export const profile = {
     {
       name: "TrendCaster Studio",
       type: "AI + Automation",
-      link: "https://strophic.in/products/",
+      link: "https://trendcaster.studio.strophic.in/",
       bullets: [
         "Python automation pipeline that fetches top news and auto-generates video reels for social media.",
         "ReelGenerator class using ffmpeg and moviepy to programmatically combine images and audio.",
@@ -205,14 +210,26 @@ export const profile = {
       tech: ["Python", "Gemini", "ffmpeg", "moviepy", "Supabase", "FastAPI"],
     },
     {
-      name: "Rapport Agent",
-      type: "AI Agent System",
+      name: "Santa Swap",
+      type: "Full Stack (SaaS)",
+      link: "https://strophic.in/products/santa-swap/",
       bullets: [
-        "Multi-agent data analysis system for CSV/Excel uploads with specialized agents (Pay Equity, Attrition, HR).",
-        "Automated charting, data exploration, and interactive conversation features for business analysis.",
-        "AI-driven HR analytics via safe, Docker-sandboxed execution environments.",
+        "Modern Secret Santa organizer that makes gift exchanges simple, fair, and fun for families, friends, and teams.",
+        "Smart, fair matching across unlimited groups and participants with custom pairing exclusions and instant assignment generation.",
+        "Installable PWA with QR-code sharing, private and secure exchanges, and a responsive UI that works on any device.",
       ],
-      tech: ["Python", "Pandas", "Plotly", "OpenAI Agent SDK", "LangChain", "Docker"],
+      tech: ["React", "Vite", "Supabase", "Tailwind CSS", "PWA", "Vercel"],
+    },
+    {
+      name: "Pastebin",
+      type: "Full Stack (SaaS)",
+      link: "https://strophic.in/products/pastebin/",
+      bullets: [
+        "Fast, privacy-focused paste sharing platform for code snippets, logs, and notes with syntax highlighting.",
+        "Public, unlisted, and private pastes with optional expiration dates, one-click copy, and shareable links.",
+        "Serverless Postgres via Neon with Prisma for fast, scalable full-stack performance.",
+      ],
+      tech: ["Next.js", "TypeScript", "Prisma", "Neon Postgres", "Tailwind CSS"],
     },
     {
       name: "Portfolio Website",
@@ -223,15 +240,6 @@ export const profile = {
         "Optimized for SEO, Lighthouse performance, and fast loading across devices.",
       ],
       tech: ["Next.js", "Tailwind CSS", "Vercel"],
-    },
-    {
-      name: "Rent Management System",
-      type: "Full Stack",
-      bullets: [
-        "Flask-based application for managing monthly rents and financial records.",
-        "Automated transaction logging and Excel export for offline access.",
-      ],
-      tech: ["Flask", "Python", "Excel"],
     },
   ],
   education: [

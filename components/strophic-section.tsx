@@ -94,15 +94,15 @@ export function StrophicSection() {
             <h3 className="text-center text-xl font-semibold tracking-tight md:text-2xl">Client work</h3>
           </Reveal>
           <div className="mt-8 grid gap-5 md:grid-cols-2">
-            {s.work.map((w, i) => (
-              <Reveal key={w.name} delay={i * 120}>
-                <div className="card-glow h-full rounded-xl border border-border bg-card/70 p-6 backdrop-blur">
+            {s.work.map((w, i) => {
+              const card = (
+                <div className="card-glow group h-full rounded-xl border border-border bg-card/70 p-6 backdrop-blur">
                   <div className="flex items-center justify-between gap-3">
                     <div>
                       <p className="text-xs uppercase tracking-widest text-muted-foreground">{w.client}</p>
                       <h4 className="mt-1 text-lg font-semibold text-primary">{w.name}</h4>
                     </div>
-                    <ArrowUpRight className="h-5 w-5 text-muted-foreground" />
+                    <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{w.description}</p>
                   <div className="mt-4 flex flex-wrap gap-2">
@@ -113,8 +113,19 @@ export function StrophicSection() {
                     ))}
                   </div>
                 </div>
-              </Reveal>
-            ))}
+              )
+              return (
+                <Reveal key={w.name} delay={i * 120}>
+                  {w.link ? (
+                    <a href={w.link} target="_blank" rel="noreferrer" className="block h-full">
+                      {card}
+                    </a>
+                  ) : (
+                    card
+                  )}
+                </Reveal>
+              )
+            })}
           </div>
         </div>
 
@@ -126,7 +137,12 @@ export function StrophicSection() {
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {s.products.map((product, i) => (
               <Reveal key={product.name} delay={i * 100}>
-                <div className="gradient-border card-glow h-full border border-transparent p-6">
+                <a
+                  href={product.link}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="gradient-border card-glow group flex h-full flex-col border border-transparent p-6"
+                >
                   <div className="flex items-center justify-between gap-2">
                     <h4 className="font-semibold">{product.name}</h4>
                     <Badge
@@ -138,7 +154,11 @@ export function StrophicSection() {
                   </div>
                   <p className="mt-1 text-sm font-medium text-accent">{product.tagline}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
-                </div>
+                  <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-medium text-primary">
+                    Visit product
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </span>
+                </a>
               </Reveal>
             ))}
           </div>
