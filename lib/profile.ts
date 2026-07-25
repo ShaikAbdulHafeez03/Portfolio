@@ -188,15 +188,15 @@ export const profile = {
   ],
   projects: [
     {
-      name: "SNEKO Food Delivery Platform",
-      type: "Full Stack",
-      link: "https://sneko-git-main-snekos-projects.vercel.app/",
+      name: "HackerSim",
+      type: "Full Stack (Game)",
+      link: "https://strophic.in/products/hackersim/",
       bullets: [
-        "Dynamic, responsive food delivery platform built for a startup with an admin dashboard for order management.",
-        "React frontend with Firebase authentication (Gmail and phone OTP) and Firebase data storage.",
-        "Node.js + Express backend ensuring secure, scalable communication; wireframed in Figma.",
+        "Browser-based hacking simulator that teaches real cryptography through 12 story-driven missions against a rogue AI.",
+        "Puzzles built on real techniques — Caesar and Vigenère ciphers, XOR, SHA-256, MD5, RSA, and Diffie-Hellman — plus an in-game toolkit with decoders, brute-force, and frequency analysis.",
+        "Trace-meter threat gauge, unlockable cybersecurity codex, prompt-injection boss battles, and seeded runs; fully offline with local-storage progress and no backend.",
       ],
-      tech: ["React", "Node.js", "Express", "Firebase", "Figma", "JWT"],
+      tech: ["JavaScript", "Cryptography", "LocalStorage", "Offline-first"],
     },
     {
       name: "TrendCaster Studio",
@@ -230,6 +230,17 @@ export const profile = {
         "Serverless Postgres via Neon with Prisma for fast, scalable full-stack performance.",
       ],
       tech: ["Next.js", "TypeScript", "Prisma", "Neon Postgres", "Tailwind CSS"],
+    },
+    {
+      name: "SNEKO Food Delivery Platform",
+      type: "Full Stack",
+      link: "https://sneko-git-main-snekos-projects.vercel.app/",
+      bullets: [
+        "Dynamic, responsive food delivery platform built for a startup with an admin dashboard for order management.",
+        "React frontend with Firebase authentication (Gmail and phone OTP) and Firebase data storage.",
+        "Node.js + Express backend ensuring secure, scalable communication; wireframed in Figma.",
+      ],
+      tech: ["React", "Node.js", "Express", "Firebase", "Figma", "JWT"],
     },
     {
       name: "Portfolio Website",
