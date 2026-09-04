@@ -96,20 +96,6 @@ export function StrophicSection() {
 
       <Reveal stagger={0.08} className="mt-14 flex flex-wrap items-center justify-center gap-3">
         <a
-          href={profile.contact.github}
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-3 bg-foreground px-7 py-4 text-background transition-colors hover:bg-signal hover:text-signal-ink"
-        >
-          <span className="meta">The code on GitHub</span>
-          <span
-            className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1"
-            aria-hidden="true"
-          >
-            ↗
-          </span>
-        </a>
-        <a
           href={s.url}
           target="_blank"
           rel="noreferrer"
