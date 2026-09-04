@@ -1,28 +1,24 @@
 import { Hero } from "@/components/hero"
 import { StrophicSection } from "@/components/strophic-section"
+import { WorkFrames } from "@/components/work-frames"
 import { ExperienceTimeline } from "@/components/experience-timeline"
 import { ProjectsGrid } from "@/components/projects-grid"
 import { Skills } from "@/components/skills"
 import { TechMarquee } from "@/components/tech-marquee"
-import { Education } from "@/components/education"
-import { Publications } from "@/components/publications"
+import { Archive } from "@/components/archive"
 import { ContactCard } from "@/components/contact-card"
 
 export default function Page() {
   return (
-    <main>
-      <a href="#content" className="sr-only focus:not-sr-only">
-        Skip to content
-      </a>
+    <main id="content">
       <Hero />
-      <div id="content" />
       <StrophicSection />
       <ExperienceTimeline />
       <ProjectsGrid />
-      <Skills />
+      <WorkFrames />
       <TechMarquee />
-      <Education />
-      <Publications />
+      <Skills />
+      <Archive />
       <ContactCard />
     </main>
   )

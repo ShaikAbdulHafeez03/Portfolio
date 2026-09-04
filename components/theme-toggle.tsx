@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 
 export default function ThemeToggle() {
   const [mounted, setMounted] = useState(false)
-  const [theme, setTheme] = useState<"light" | "dark">("light")
+  const [theme, setTheme] = useState<"light" | "dark">("dark")
 
   useEffect(() => {
     setMounted(true)
@@ -16,10 +16,9 @@ export default function ThemeToggle() {
         return
       }
     } catch {}
-    const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches
-    const initial = prefersDark ? "dark" : "light"
-    setTheme(initial)
-    document.documentElement.classList.toggle("dark", initial === "dark")
+    // Dark is the site default; the system setting is not consulted.
+    setTheme("dark")
+    document.documentElement.classList.add("dark")
   }, [])
 
   const toggle = () => {
@@ -32,7 +31,7 @@ export default function ThemeToggle() {
   }
 
   if (!mounted) {
-    return <button aria-label="Toggle theme" className="h-9 w-9 rounded-md border border-border bg-card" />
+    return <button aria-label="Toggle theme" className="h-9 w-9 border border-rule" />
   }
 
   return (
@@ -40,11 +39,11 @@ export default function ThemeToggle() {
       onClick={toggle}
       aria-label="Toggle theme"
       aria-pressed={theme === "dark"}
-      className="group relative inline-flex h-9 w-9 items-center justify-center rounded-md border border-border bg-card text-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg hover:ring-2 hover:ring-primary/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[hsl(var(--ring))]"
+      className="group relative inline-flex h-9 w-9 items-center justify-center border border-rule text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
       title={theme === "dark" ? "Switch to light" : "Switch to dark"}
     >
       <svg
-        className="h-5 w-5 transition-transform group-active:scale-95"
+        className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

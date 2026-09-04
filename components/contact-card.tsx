@@ -1,66 +1,111 @@
-import { ArrowUpRight, Github, Linkedin, Mail, Phone } from "lucide-react"
-import { Button } from "@/components/ui/button"
+"use client"
+
+import { useRef } from "react"
 import { profile } from "@/lib/profile"
-import { Reveal } from "@/components/reveal"
+import { RevealText } from "@/components/motion/reveal-text"
+import { Reveal } from "@/components/motion/reveal"
+import { Magnetic } from "@/components/motion/magnetic"
+import { Parallax } from "@/components/motion/parallax"
+import { gsap, prefersReducedMotion } from "@/lib/gsap"
+
+const details = [
+  { label: "Email", value: profile.contact.email, href: `mailto:${profile.contact.email}` },
+  { label: "Phone", value: profile.contact.phone, href: `tel:${profile.contact.phone.replaceAll(" ", "")}` },
+  { label: "GitHub", value: "ShaikAbdulHafeez03", href: profile.contact.github },
+  { label: "LinkedIn", value: "shaik-abdul-hafeez", href: profile.contact.linkedin },
+  { label: "Studio", value: "strophic.in", href: profile.contact.strophic },
+  { label: "Located", value: profile.location },
+]
 
 export function ContactCard() {
-  return (
-    <section id="contact" className="relative overflow-hidden py-16 md:py-24">
-      <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-        <div className="orb h-80 w-80 bg-primary/30" style={{ bottom: "-6rem", left: "20%" }} />
-        <div className="orb h-64 w-64 bg-accent/25" style={{ bottom: "-4rem", right: "15%", animationDelay: "-7s" }} />
-      </div>
+  const emailRef = useRef<HTMLSpanElement>(null)
 
-      <div className="relative mx-auto max-w-6xl px-4">
-        <Reveal>
-          <div className="gradient-border card-glow border border-transparent p-8 text-center md:p-14">
-            <span className="section-label">
-              <Mail className="h-3.5 w-3.5" />
-              Contact
-            </span>
-            <h2 className="mt-5 text-balance text-3xl font-bold tracking-tight md:text-5xl">
-              Let&apos;s build something <span className="gradient-text">that ships</span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-pretty text-muted-foreground md:text-lg">
-              Whether it&apos;s an AI integration, an agentic system, or a product idea, I&apos;m always up for a
-              conversation. Reach out directly, or work with my studio at Strophic.
+  const scrambleEmail = () => {
+    const el = emailRef.current
+    if (!el || prefersReducedMotion()) return
+    gsap.to(el, {
+      duration: 0.75,
+      scrambleText: { text: profile.contact.email, chars: "01@./_-", speed: 0.7 },
+    })
+  }
+
+  return (
+    <section id="contact" className="border-t border-rule">
+      <div className="mx-auto max-w-[1400px] px-5 py-20 md:px-8 md:py-28">
+        <div className="index-mark">
+          <b>07</b>
+          <span aria-hidden="true">/</span>
+          <span>Contact</span>
+        </div>
+
+        <Parallax speed={0.08}>
+          <RevealText as="h2" className="display mt-10 text-[clamp(2.5rem,9vw,8rem)]">
+            Let&rsquo;s build something
+            <br />
+            that <em className="display-italic text-signal">ships</em>.
+          </RevealText>
+        </Parallax>
+
+        <div className="mt-12 grid gap-10 border-t border-rule pt-10 md:mt-14 md:grid-cols-12 md:gap-8">
+          <div className="md:col-span-5">
+            <p className="max-w-md text-pretty leading-relaxed text-muted-foreground">
+              An AI integration, an agentic system, or a product idea that has been sitting in a
+              notes app for six months. I&rsquo;m happy to talk through any of it. Reach me
+              directly, or take a look at what I&rsquo;ve been building.
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-              <Button asChild size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90">
-                <a href={`mailto:${profile.contact.email}`}>
-                  <Mail className="mr-2 h-4 w-4" />
-                  {profile.contact.email}
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Magnetic>
+                <a
+                  href={`mailto:${profile.contact.email}`}
+                  onMouseEnter={scrambleEmail}
+                  className="inline-flex items-center gap-3 bg-foreground px-6 py-4 text-background transition-colors hover:bg-signal hover:text-signal-ink"
+                >
+                  <span className="font-mono text-sm" ref={emailRef}>
+                    {profile.contact.email}
+                  </span>
+                  <span aria-hidden="true">↗</span>
                 </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={`tel:${profile.contact.phone.replaceAll(" ", "")}`}>
-                  <Phone className="mr-2 h-4 w-4" />
-                  Call me
+              </Magnetic>
+              <Magnetic strength={0.25}>
+                <a
+                  href={profile.contact.strophic}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 border border-rule px-6 py-4 transition-colors hover:border-foreground"
+                >
+                  <span className="meta">See Strophic</span>
                 </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={profile.contact.strophic} target="_blank" rel="noreferrer">
-                  Hire Strophic
-                  <ArrowUpRight className="ml-1.5 h-4 w-4" />
-                </a>
-              </Button>
-            </div>
-
-            <div className="mt-6 flex items-center justify-center gap-2">
-              <Button asChild variant="ghost" size="icon" aria-label="GitHub">
-                <a href={profile.contact.github} target="_blank" rel="noreferrer">
-                  <Github className="h-5 w-5" />
-                </a>
-              </Button>
-              <Button asChild variant="ghost" size="icon" aria-label="LinkedIn">
-                <a href={profile.contact.linkedin} target="_blank" rel="noreferrer">
-                  <Linkedin className="h-5 w-5" />
-                </a>
-              </Button>
+              </Magnetic>
             </div>
           </div>
-        </Reveal>
+
+          <Reveal stagger={0.06} className="grid grid-cols-2 gap-px self-start bg-rule md:col-span-7">
+            {details.map((item) => {
+              const content = (
+                <>
+                  <span className="meta ink-invert block text-muted-foreground">{item.label}</span>
+                  <span className="mt-2 block truncate font-mono text-sm">{item.value}</span>
+                </>
+              )
+              return item.href ? (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="plate plate-fill block border-0 p-6"
+                >
+                  {content}
+                </a>
+              ) : (
+                <div key={item.label} className="plate block border-0 p-6">
+                  {content}
+                </div>
+              )
+            })}
+          </Reveal>
+        </div>
       </div>
     </section>
   )

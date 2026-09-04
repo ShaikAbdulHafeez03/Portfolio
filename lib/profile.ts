@@ -1,18 +1,18 @@
 export const profile = {
   name: "Shaik Abdul Hafeez",
-  title: "AI Engineer · Founder of Strophic",
+  title: "AI Engineer",
   roles: [
     "AI Engineer",
-    "Founder @ Strophic",
     "Agentic AI Builder",
     "RAG Architect",
     "Full-Stack Developer",
+    "Compulsive Tinkerer",
   ],
   location: "Hyderabad, Telangana",
   summary:
-    "I'm an AI engineer who loves learning new things, exploring new tech, and researching how far these systems can really go. I build agentic AI systems, RAG pipelines, and full-stack products, and I enjoy taking an idea all the way from a rough prototype to something running in production. When I'm not working I'm usually tinkering with a new model, framework, or side project. I also run Strophic, my own AI consulting and product studio.",
+    "I'm an AI engineer who loves learning new things, exploring new tech, and researching how far these systems can really go. I build agentic AI systems, RAG pipelines, and full-stack products, and I enjoy taking an idea all the way from a rough prototype to something running in production. When I'm not working I'm usually tinkering with a new model, framework, or side project. Strophic is where that tinkering goes.",
   contact: {
-    email: "shaik.abdulhafeez323@gmail.com",
+    email: "hafeez@strophic.in",
     phone: "+91-6281675266",
     website: "https://portfolio.shaikabdulhafeez.link/",
     linkedin: "https://www.linkedin.com/in/shaik-abdul-hafeez-95a917220/",
@@ -22,99 +22,152 @@ export const profile = {
   strophic: {
     name: "Strophic",
     url: "https://strophic.in/",
-    tagline: "Composed systems for an AI-native business",
-    headline: "We compose AI, automation, and software into systems that ship",
+    tagline: "A workshop for whatever I want to understand next",
+    headline: "Where I explore AI, automation and software by building with them",
     mission:
-      "Make advanced AI practical, measurable, and dependable for businesses of every size.",
+      "Learn things properly by building them, and keep the ones that survive contact with reality.",
     story:
-      "Strophic was born from frustration with the gap between impressive AI demos and production-ready systems. We run a dual model: helping organizations integrate AI and automate workflows, while building our own Micro-SaaS products. The difference is in what survives the demo.",
+      "Almost everything here started as a problem I ran into myself. Something annoys me, I decide it ought to exist, and I build my way out of it. I learn far more from that than from any tutorial, and I lean on open source the whole way, so I try to put work back into it where I can. Strophic isn't a company and I'm not its founder. It is the name on my workshop, where the experiments live.",
     services: [
       {
         name: "AI Integration",
         description:
-          "Put modern AI inside the tools your team already uses, right where the work happens.",
+          "Putting modern models inside tools that already exist, to find out where they genuinely help.",
         icon: "sparkles",
       },
       {
         name: "Workflow & Process Automation",
         description:
-          "Remove the repetitive, error-prone steps between your tools and your outcomes.",
+          "Cutting out the repetitive, error-prone steps that sit between one system and the next.",
         icon: "workflow",
       },
       {
         name: "Custom Software Development",
         description:
-          "Production software built to your business, not bent around someone else's template.",
+          "Building the whole thing end to end, because that is how I learn what actually breaks.",
         icon: "code",
       },
       {
         name: "AI Agents & Chatbots",
         description:
-          "Assistants that do real work: answering, triaging, and acting across your systems.",
+          "Assistants that do real work: answering, triaging, and acting across systems.",
         icon: "bot",
       },
       {
         name: "Cloud & API Integrations",
         description:
-          "Connect your payments, CRM, data, and infrastructure reliably and securely.",
+          "Wiring payments, data and infrastructure together, and keeping the joins reliable.",
         icon: "cloud",
       },
       {
         name: "Micro-SaaS Development",
         description:
-          "Take a product idea from validation to a launched, billing SaaS, fast.",
+          "Taking an idea from a weekend prototype to something people can actually sign up for.",
         icon: "rocket",
       },
     ],
     products: [
       {
+        name: "Voicer",
+        status: "Beta",
+        tagline: "Let us be your voice",
+        category: "Speech / AI",
+        link: "https://strophic.in/products/voicer/",
+        description:
+          "Low-latency speech processing with high-quality AI voices, multi-language support, simple REST APIs, and secure infrastructure, priced for everything from personal projects to enterprise.",
+      },
+      {
+        name: "HackerSim",
+        status: "Live",
+        tagline: "Decrypt. Defuse. Dethrone.",
+        category: "Game / Security",
+        link: "https://strophic.in/products/hackersim/",
+        description:
+          "A story-driven hacking game: 12 missions teaching real cryptography (SHA-256, MD5, RSA, Diffie-Hellman), plus cipher puzzles and prompt-injection challenges, offline-first in the browser with replayable scoring.",
+      },
+      {
         name: "TrendCaster Studio",
         status: "Beta",
         tagline: "Discover. Analyze. Create.",
-        link: "https://trendcaster.studio.strophic.in/",
+        category: "Content / News",
+        link: "https://strophic.in/products/trendcaster-studio/",
         description:
-          "Smart news discovery, real-time trending topics, and AI-powered content generation for a streamlined research and publishing workflow.",
+          "News discovery and trend analysis with real-time trending topics and AI-powered content generation via your own API keys, for a fast research-to-publishing workflow.",
       },
       {
         name: "Santa Swap",
-        status: "Beta",
-        tagline: "Every gift exchange, magical",
+        status: "Live",
+        tagline: "Make every gift exchange magical.",
+        category: "Utility",
         link: "https://strophic.in/products/santa-swap/",
         description:
-          "Intelligent Secret Santa matching with unlimited groups, custom exclusion rules, and secure private exchanges on any device.",
+          "Secret Santa matching with unlimited groups, custom exclusions, instant assignment generation, and secure exchanges across any device.",
       },
       {
         name: "Pastebin",
         status: "Live",
         tagline: "Hassle-free sharing at your fingertips",
+        category: "Developer Tools",
         link: "https://strophic.in/products/pastebin/",
         description:
-          "Instant paste creation with syntax highlighting, multiple privacy levels, and optional expiration dates.",
+          "Paste sharing with syntax highlighting, public, private and unlisted visibility, optional expiry dates, searchable content, and a responsive UI.",
       },
     ],
     work: [
       {
+        client: "Vertics",
+        name: "Vertics AI",
+        sector: "Finance",
+        year: "2026",
+        link: "https://verticsai-landingpage-studio.vercel.app/",
+        caseStudy: "https://strophic.in/work/vertics-ai",
+        tagline: "The ledger that listens and thinks.",
+        description:
+          "Bookkeeping that keeps up with you, not the other way around. An AI ledger that reads the books instead of waiting to be filled in.",
+        tags: ["AI Finance", "Financial Management", "Expense Tracking", "FinTech"],
+      },
+      {
+        client: "Garage Pass",
+        name: "Garage Pass",
+        sector: "Marketplace",
+        year: "2026",
+        link: "https://garagepass.studio.strophic.in/",
+        caseStudy: "https://strophic.in/work/garage-pass",
+        tagline: "Your lift. Your tools. Your time.",
+        description:
+          "Stop paying a mechanic to do what you could do yourself. A booking platform for renting garage bays, lifts and tools by the hour.",
+        tags: ["Garage", "Freelance", "Rentals", "Oakland"],
+      },
+      {
         client: "Jumbo Money",
         name: "FinFlow",
+        sector: "Finance",
+        year: "2026",
         link: "https://finflow.studio.strophic.in/",
+        caseStudy: "https://strophic.in/work/jumbo-money",
+        tagline: "One workspace for the whole ledger.",
         description:
-          "AI-powered financial workspace helping businesses manage expenses, invoices, cash flow, and financial insights from a single platform.",
+          "An AI-powered financial workspace helping businesses manage expenses, invoices, cash flow and financial insights from a single platform. Currently under active development.",
         tags: ["AI Finance", "Invoicing", "Cash Flow Analytics", "FinTech"],
       },
       {
         client: "FinTan",
         name: "SmartLedger",
+        sector: "Finance",
+        year: "2026",
         link: "https://smartledger.studio.strophic.in/",
+        caseStudy: "https://strophic.in/work/fintan",
+        tagline: "Manage your money. Master your finances.",
         description:
-          "Intelligent ledger management and financial oversight for freelancers and individuals.",
+          "Intelligent ledger management and financial oversight built for freelancers and individuals rather than finance departments.",
         tags: ["Smart Ledger", "AI", "Freelancer Finance"],
       },
     ],
     values: [
+      { name: "Build what I needed", description: "Most of it starts as a problem I hit myself." },
       { name: "Ship the truth", description: "Working demos over polished promises." },
-      { name: "Measure everything", description: "Quality, latency, and cost are measured, not guessed." },
-      { name: "Earn the trust", description: "Client data and code treated with ownership-level care." },
-      { name: "Stay curious", description: "We keep learning so clients don't chase every model release." },
+      { name: "Open by default", description: "I lean on open source constantly, and put work back where I can." },
+      { name: "Stay curious", description: "Following the new thing far enough to know whether it matters." },
     ],
   },
   experience: [
@@ -138,7 +191,7 @@ export const profile = {
       ],
     },
     {
-      role: "Senior Software Engineer — AI / Agentic Systems",
+      role: "Senior Software Engineer, AI / Agentic Systems",
       company: "ZerocodeHR",
       location: "Hyderabad, Telangana",
       start: "June 2024",
@@ -159,12 +212,12 @@ export const profile = {
       ],
     },
     {
-      role: "Full Stack Web Developer — Intern",
+      role: "Full Stack Web Developer, Intern",
       company: "Xyenta Solutions",
       location: "Hyderabad, Telangana",
       start: "Jan 2024",
       end: "June 2024",
-      highlight: "Fintech prototype — Spring Boot APIs and Flutter frontend",
+      highlight: "Fintech prototype with Spring Boot APIs and a Flutter frontend",
       tech: ["Spring Boot", "Java", "Flutter", "Dart"],
       bullets: [
         "Developed Spring Boot APIs in Java with DTOs, repositories, and configurations.",
@@ -173,7 +226,7 @@ export const profile = {
       ],
     },
     {
-      role: "Web Developer — Intern",
+      role: "Web Developer, Intern",
       company: "Codecrux Web Technologies",
       location: "Hyderabad, Telangana",
       start: "June 2022",
@@ -193,7 +246,7 @@ export const profile = {
       link: "https://strophic.in/products/hackersim/",
       bullets: [
         "Browser-based hacking simulator that teaches real cryptography through 12 story-driven missions against a rogue AI.",
-        "Puzzles built on real techniques — Caesar and Vigenère ciphers, XOR, SHA-256, MD5, RSA, and Diffie-Hellman — plus an in-game toolkit with decoders, brute-force, and frequency analysis.",
+        "Puzzles built on real techniques (Caesar and Vigenère ciphers, XOR, SHA-256, MD5, RSA, Diffie-Hellman), plus an in-game toolkit with decoders, brute-force, and frequency analysis.",
         "Trace-meter threat gauge, unlockable cybersecurity codex, prompt-injection boss battles, and seeded runs; fully offline with local-storage progress and no backend.",
       ],
       tech: ["JavaScript", "Cryptography", "LocalStorage", "Offline-first"],

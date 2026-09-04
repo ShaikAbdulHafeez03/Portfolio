@@ -1,134 +1,200 @@
+import type { Metadata } from "next"
+import Link from "next/link"
 import { profile } from "@/lib/profile"
 import { PrintButton } from "@/components/print-button"
 
+export const metadata: Metadata = {
+  title: "Résumé",
+  description: `Résumé of ${profile.name} · ${profile.title}.`,
+}
+
+function Rule({ label, count }: { label: string; count?: string }) {
+  return (
+    <div className="mb-6 flex items-baseline justify-between border-b border-rule pb-3">
+      <h2 className="meta">{label}</h2>
+      {count ? <span className="meta text-muted-foreground">{count}</span> : null}
+    </div>
+  )
+}
+
 export default function ResumePage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-semibold">{profile.name}</h1>
-          <p className="text-sm text-muted-foreground">{profile.title}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{profile.location}</p>
-          <div className="mt-2 text-sm">
-            <a className="underline" href={`mailto:${profile.contact.email}`}>
-              {profile.contact.email}
-            </a>{" "}
-            •{" "}
-            <a className="underline" href={`tel:${profile.contact.phone.replaceAll(" ", "")}`}>
-              {profile.contact.phone}
-            </a>
+    <main className="mx-auto max-w-4xl px-5 pb-24 pt-28 md:px-8">
+      {/* Masthead */}
+      <header className="border-b border-rule pb-8">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="index-mark mb-6">
+              <b>CV</b>
+              <span aria-hidden="true">/</span>
+              <span>Curriculum Vitae</span>
+            </p>
+            <h1 className="display text-[clamp(2.5rem,8vw,5.5rem)]">
+              Shaik Abdul <span className="display-italic text-signal">Hafeez</span>
+            </h1>
+            <p className="mt-4 text-muted-foreground">{profile.title}</p>
+          </div>
+
+          <div className="no-print flex gap-2">
+            <PrintButton />
+            <Link
+              href="/"
+              className="meta inline-flex items-center border border-rule px-4 py-3 transition-colors hover:border-foreground"
+            >
+              ← Portfolio
+            </Link>
           </div>
         </div>
-        <PrintButton />
-      </div>
 
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Summary</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{profile.summary}</p>
-      </section>
-
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Experience</h2>
-        <div className="mt-2 space-y-4">
-          {profile.experience.map((exp) => (
-            <div key={`${exp.company}-${exp.start}`}>
-              <p className="font-medium">
-                {exp.role} · {exp.company}
-              </p>
-              <p className="text-xs text-muted-foreground">
-                {exp.location} • {exp.start} – {exp.end}
-              </p>
-              <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                {exp.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Projects</h2>
-        <div className="mt-2 space-y-3">
-          {profile.projects.map((p) => (
-            <div key={p.name}>
-              <p className="font-medium">{p.name}</p>
-              <p className="text-xs text-muted-foreground">{p.type}</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
-                {p.bullets.map((b, i) => (
-                  <li key={i}>{b}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Education</h2>
-        <ul className="mt-2 space-y-2">
-          {profile.education.map((e) => (
-            <li key={e.school}>
-              <p className="font-medium">{e.school}</p>
-              <p className="text-xs text-muted-foreground">
-                {e.credential} {e.start ? `• ${e.start} – ${e.end}` : `• ${e.end}`}
-              </p>
-              {e.gpa ? <p className="text-xs text-muted-foreground">GPA: {e.gpa}</p> : null}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Publications</h2>
-        <ul className="mt-2 space-y-2">
-          {profile.publications.map((p) => (
-            <li key={p.title}>
-              <p className="font-medium">{p.title}</p>
-              <p className="text-xs text-muted-foreground">
-                {p.venue} • {p.year}
-              </p>
-              {p.doi ? (
-                <p className="text-xs">
-                  DOI:{" "}
-                  <a className="underline" href={`https://doi.org/${p.doi}`} target="_blank" rel="noreferrer">
-                    {p.doi}
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">
+          {[
+            { k: "Email", v: profile.contact.email, href: `mailto:${profile.contact.email}` },
+            {
+              k: "Phone",
+              v: profile.contact.phone,
+              href: `tel:${profile.contact.phone.replaceAll(" ", "")}`,
+            },
+            { k: "Located", v: profile.location },
+            { k: "Studio", v: "strophic.in", href: profile.contact.strophic },
+          ].map((item) => (
+            <div key={item.k}>
+              <dt className="meta text-muted-foreground">{item.k}</dt>
+              <dd className="mt-1.5 truncate font-mono text-sm">
+                {item.href ? (
+                  <a href={item.href} className="link-wipe">
+                    {item.v}
                   </a>
-                </p>
-              ) : null}
-            </li>
+                ) : (
+                  item.v
+                )}
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
+      </header>
+
+      <section className="mt-14">
+        <Rule label="Summary" />
+        <p className="max-w-3xl text-pretty leading-relaxed text-muted-foreground">{profile.summary}</p>
       </section>
 
-      <section className="mt-6">
-        <h2 className="text-lg font-medium">Skills</h2>
-        <div className="mt-2 columns-2 gap-6 text-sm md:columns-3">
-          <div>
-            <p className="font-medium">Languages</p>
-            <p className="text-muted-foreground">{profile.skills.languages.join(", ")}</p>
+      <section className="mt-14">
+        <Rule label="Experience" count={`${profile.experience.length} roles`} />
+        <div className="space-y-10">
+          {profile.experience.map((exp) => (
+            <article key={`${exp.company}-${exp.start}`} className="grid gap-3 md:grid-cols-4 md:gap-8">
+              <div className="md:col-span-1">
+                <p className="meta text-signal">
+                  {exp.start} – {exp.end}
+                </p>
+                <p className="meta mt-2 text-muted-foreground">{exp.location}</p>
+              </div>
+              <div className="md:col-span-3">
+                <h3 className="text-xl tracking-tight">{exp.company}</h3>
+                <p className="display-italic text-lg text-muted-foreground">{exp.role}</p>
+                <ul className="mt-4 space-y-2">
+                  {exp.bullets.map((b, i) => (
+                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <span className="mt-[0.55rem] h-px w-3 shrink-0 bg-signal" aria-hidden="true" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <Rule label="Projects" count={`${profile.projects.length} selected`} />
+        <div className="space-y-8">
+          {profile.projects.map((p) => (
+            <article key={p.name} className="grid gap-3 md:grid-cols-4 md:gap-8">
+              <div className="md:col-span-1">
+                <p className="meta text-muted-foreground">{p.type}</p>
+              </div>
+              <div className="md:col-span-3">
+                <h3 className="text-lg tracking-tight">
+                  {p.link ? (
+                    <a href={p.link} target="_blank" rel="noreferrer" className="link-wipe">
+                      {p.name}
+                    </a>
+                  ) : (
+                    p.name
+                  )}
+                </h3>
+                <ul className="mt-3 space-y-2">
+                  {p.bullets.map((b, i) => (
+                    <li key={i} className="flex gap-3 text-sm leading-relaxed text-muted-foreground">
+                      <span className="mt-[0.55rem] h-px w-3 shrink-0 bg-signal" aria-hidden="true" />
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+                <p className="meta mt-3 text-muted-foreground">{p.tech.join(" · ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-14">
+        <Rule label="Education" />
+        {profile.education.map((e) => (
+          <div key={e.school} className="grid grid-cols-12 items-baseline gap-4 border-b border-rule py-5">
+            <p className="meta col-span-12 text-muted-foreground md:col-span-3">
+              {e.start ? `${e.start} – ${e.end}` : e.end}
+            </p>
+            <div className="col-span-8 md:col-span-6">
+              <h3 className="tracking-tight">{e.school}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{e.credential}</p>
+            </div>
+            {e.gpa ? (
+              <p className="col-span-4 text-right font-mono text-sm md:col-span-3">GPA {e.gpa}</p>
+            ) : null}
           </div>
-          <div>
-            <p className="font-medium">Frameworks</p>
-            <p className="text-muted-foreground">{profile.skills.frameworks.join(", ")}</p>
+        ))}
+      </section>
+
+      <section className="mt-14">
+        <Rule label="Publications" />
+        {profile.publications.map((p) => (
+          <div key={p.title} className="border-b border-rule py-5">
+            <h3 className="text-pretty leading-snug tracking-tight">{p.title}</h3>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {p.venue} · {p.year}
+            </p>
+            {p.doi ? (
+              <a
+                href={`https://doi.org/${p.doi}`}
+                target="_blank"
+                rel="noreferrer"
+                className="meta link-wipe mt-2 inline-block text-signal"
+              >
+                DOI {p.doi}
+              </a>
+            ) : null}
           </div>
-          <div>
-            <p className="font-medium">Tools</p>
-            <p className="text-muted-foreground">{profile.skills.tools.join(", ")}</p>
-          </div>
-          <div>
-            <p className="font-medium">Technical</p>
-            <p className="text-muted-foreground">{profile.skills.technical.join(", ")}</p>
-          </div>
-          <div>
-            <p className="font-medium">Editing</p>
-            <p className="text-muted-foreground">{profile.skills.editing.join(", ")}</p>
-          </div>
-          <div>
-            <p className="font-medium">Soft Skills</p>
-            <p className="text-muted-foreground">{profile.skills.soft.join(", ")}</p>
-          </div>
+        ))}
+      </section>
+
+      <section className="mt-14">
+        <Rule label="Skills" />
+        <div className="grid gap-6 md:grid-cols-2">
+          {[
+            { k: "AI, ML & GenAI", v: profile.skills.technical },
+            { k: "Frameworks", v: profile.skills.frameworks },
+            { k: "Languages", v: profile.skills.languages },
+            { k: "Cloud, Data & Tools", v: profile.skills.tools },
+            { k: "Design & Craft", v: profile.skills.editing },
+            { k: "Working Style", v: profile.skills.soft },
+          ].map((group) => (
+            <div key={group.k} className="border-t border-rule pt-4">
+              <p className="meta text-signal">{group.k}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{group.v.join(" · ")}</p>
+            </div>
+          ))}
         </div>
       </section>
     </main>

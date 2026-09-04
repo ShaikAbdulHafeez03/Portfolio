@@ -1,11 +1,13 @@
 "use client"
 
-import { Button } from "@/components/ui/button"
-
 export function PrintButton() {
   return (
-    <Button className="print:hidden bg-transparent" variant="outline" onClick={() => window.print()}>
-      Print
-    </Button>
+    <button
+      type="button"
+      onClick={() => window.print()}
+      className="meta inline-flex items-center border border-rule px-4 py-3 transition-colors hover:border-foreground hover:bg-foreground hover:text-background"
+    >
+      Print / Save PDF
+    </button>
   )
 }
