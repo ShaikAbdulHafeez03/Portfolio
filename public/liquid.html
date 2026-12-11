@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shaik Abdul Hafeez · AI Engineer</title>
 <meta name="description" content="AI engineer building production agentic systems, RAG pipelines and document AI. Founder of the Strophic studio.">
-<meta name="theme-color" content="#070b1a">
+<meta name="theme-color" content="#e6ecff">
+<script>try{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-icon.png">
@@ -13,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-:root{--ink:#fff;--mut:rgba(255,255,255,.76);--g1:rgba(255,255,255,.17);--g2:rgba(255,255,255,.05);--gb:rgba(255,255,255,.26);--sh:0 18px 50px rgba(0,0,0,.35);--bg:#070b1a;--bo:.55;--chip:rgba(255,255,255,.14)}
-[data-theme=light]{--ink:#0b1020;--mut:rgba(11,16,32,.74);--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.3);--gb:rgba(255,255,255,.92);--sh:0 18px 50px rgba(60,80,140,.18);--bg:#e6ecff;--bo:.5;--chip:rgba(255,255,255,.55)}
+:root{--line:rgba(255,255,255,.26);--ink:#fff;--mut:rgba(255,255,255,.76);--g1:rgba(255,255,255,.17);--g2:rgba(255,255,255,.05);--gb:rgba(255,255,255,.26);--sh:0 18px 50px rgba(0,0,0,.35);--bg:#070b1a;--bo:.55;--chip:rgba(255,255,255,.14)}
+[data-theme=light]{--line:rgba(11,16,32,.18);--ink:#0b1020;--mut:rgba(11,16,32,.74);--g1:rgba(255,255,255,.66);--g2:rgba(255,255,255,.3);--gb:rgba(255,255,255,.92);--sh:0 18px 50px rgba(60,80,140,.18);--bg:#e6ecff;--bo:.5;--chip:rgba(255,255,255,.55)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .6s,color .4s;-webkit-font-smoothing:antialiased}
+html{overflow-x:clip}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;overflow-x:hidden;transition:background .6s,color .4s;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}ul{margin:0;padding:0;list-style:none}h1,h2,h3,p{margin:0}
 .disp{font-family:'Space Grotesk',sans-serif}
 .g{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--g1),var(--g2));backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid var(--gb);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.1),var(--sh);transition:transform .55s cubic-bezier(.34,1.56,.64,1),box-shadow .4s}
@@ -39,7 +40,7 @@ section{margin-top:150px;scroll-margin-top:90px}
 /* nav */
 nav{position:fixed;top:16px;left:0;right:0;z-index:70;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:4px;padding:7px 8px 7px 20px;border-radius:999px;flex-wrap:wrap;justify-content:center}
-.nl{padding:9px 15px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s}.nl:hover{background:rgba(255,255,255,.18)}
+.nl{padding:9px 15px;border-radius:999px;font-size:14px;font-weight:500;transition:background .3s}.nl:hover{background:var(--chip)}
 .sw{width:54px;height:32px;border-radius:999px;border:1px solid var(--gb);background:rgba(120,130,160,.45);padding:2px;margin-left:8px;transition:background .4s}
 [data-theme=dark] .sw{background:linear-gradient(180deg,#5b8cff,#3c64e6)}
 .sw i{display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
@@ -57,19 +58,21 @@ header.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap
 /* reveal */
 .rv{opacity:0;transform:perspective(900px) translateY(60px) rotateX(14deg) scale(.95);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}.rv.in{opacity:1;transform:none}
 /* marquee */
-.mq{overflow:hidden;margin:0 -28px}.mqr{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}.mq:hover .mqr{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+.bleed{overflow:hidden;margin:0 -28px}.mq{overflow:hidden;margin:0 -28px}.mqr{display:flex;gap:12px;width:max-content;animation:mq 60s linear infinite}.mq:hover .mqr{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
 /* grids */
 .grid{display:grid;gap:18px}.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 .ic{display:flex;align-items:center;justify-content:center;font-family:'Space Grotesk',sans-serif;font-weight:700;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.25)}
+.area{padding:16px 18px;border-radius:20px;background:var(--chip);border:1px solid var(--line)}.area h4{margin:0;font-size:14.5px;font-weight:600}.area p{margin-top:6px;font-size:14px;line-height:1.55;color:var(--mut)}.stat{padding:7px 14px;border-radius:999px;font-size:13px;font-weight:600;background:linear-gradient(180deg,rgba(106,155,255,.28),rgba(106,155,255,.12));border:1px solid rgba(106,155,255,.5)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--mut)}.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,#888)}.vis{font-size:13px;font-weight:600;border-bottom:1px solid var(--line)}.vis:hover{border-color:var(--ink)}
 .pts{display:grid;gap:11px}.pts li{display:flex;gap:12px;font-size:15px;line-height:1.55;color:var(--mut)}.pts li::before{content:"";flex:0 0 6px;height:6px;border-radius:50%;background:var(--ink);opacity:.6;margin-top:9px}
 /* flagship stack */
 .fl{position:sticky;margin-bottom:30px}
 .fc{border-radius:44px;padding:44px;display:flex;flex-wrap:wrap;gap:36px 48px;align-items:center;min-height:360px}
 .rings{flex:1 1 240px;height:280px;position:relative;display:flex;align-items:center;justify-content:center}
-.ring{position:absolute;border-radius:50%;border:1px solid var(--gb);animation:spin 26s linear infinite}@keyframes spin{to{rotate:360deg}}
+.ring{position:absolute;border-radius:50%;border:1px solid var(--line);animation:spin 26s linear infinite}@keyframes spin{to{rotate:360deg}}
 /* tabs */
-.seg{display:flex;position:relative;padding:4px;border-radius:999px;width:min(100%,380px)}
-.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 4px 14px rgba(0,0,0,.2);transition:transform .6s cubic-bezier(.34,1.4,.4,1)}
+.seg{display:flex;position:relative;padding:4px;border-radius:999px;width:min(100%,560px)}
+.seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/5);border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.2));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.8),0 4px 14px rgba(0,0,0,.2);transition:transform .6s cubic-bezier(.34,1.4,.4,1)}
 .seg button{position:relative;flex:1;border:0;background:none;padding:11px 4px;border-radius:999px;font-size:14px;font-weight:600;color:var(--mut);transition:color .3s}.seg button.on{color:var(--ink)}
 /* carousel */
 .car{position:relative;margin:34px -28px 0;overflow:hidden;padding:16px 0 10px}
@@ -79,10 +82,10 @@ header.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap
 .art{position:relative;height:170px;overflow:hidden;border-radius:36px 36px 0 0}.art div{position:absolute;left:50%;top:50%;width:260%;aspect-ratio:1;margin:-130% 0 0 -130%;animation:spin 40s linear infinite}
 .ctl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:8px}
 .arr{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.dots{display:flex;gap:8px}.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--gb);transition:all .4s}.dots button.on{width:26px;border-radius:99px;background:var(--ink)}
+.dots{display:flex;gap:8px}.dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:var(--line);transition:all .4s}.dots button.on{width:26px;border-radius:99px;background:var(--ink)}
 /* pipeline + timeline */
-.pipe{position:relative}.pl{position:absolute;left:5%;right:5%;top:32px;height:3px;border-radius:2px;background:var(--gb)}.pl i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#6a9bff,#b779ff,#ff6b8b);box-shadow:0 0 14px rgba(140,120,255,.8);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.4,0,.2,1) .2s}.pipe.in .pl i{transform:none}
-.tl{position:relative;padding-left:56px}.tl::before,.tl .fill{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--gb)}
+.pipe{position:relative}.pl{position:absolute;left:5%;right:5%;top:32px;height:3px;border-radius:2px;background:var(--line)}.pl i{position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,#6a9bff,#b779ff,#ff6b8b);box-shadow:0 0 14px rgba(140,120,255,.8);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(.4,0,.2,1) .2s}.pipe.in .pl i{transform:none}
+.tl{position:relative;padding-left:56px}.tl::before,.tl .fill{content:"";position:absolute;left:15px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--line)}
 .tl .fill{background:linear-gradient(180deg,#6a9bff,#b779ff,#ff6b8b);box-shadow:0 0 14px rgba(140,120,255,.8);transform-origin:top;transform:scaleY(var(--p,0))}
 .dot{position:absolute;left:-49px;top:30px;width:17px;height:17px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px rgba(140,130,255,.45),0 0 18px rgba(140,130,255,.9)}
 /* faq */
@@ -95,8 +98,8 @@ details .pm{flex:0 0 32px;height:32px;border-radius:50%;background:var(--chip);b
 #dock{position:fixed;bottom:20px;left:0;right:0;z-index:70;display:flex;justify-content:center;pointer-events:none}
 #dock .g{pointer-events:auto;display:flex;gap:12px;padding:11px 13px;border-radius:30px}#dock a{width:52px;height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center}
 footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;color:var(--mut)}
-.big{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(80px,14vw,200px);letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--gb);will-change:transform}
-@media (max-width:760px){.nl{display:none}.fl{position:static!important}.fc{padding:24px}.orb{width:240px;height:240px}.cc{width:280px;margin-left:-140px}.cst{height:450px}.tl{padding-left:40px}.dot{left:-33px}.pl{display:none}section{margin-top:110px}.jc{padding:22px!important}.studio{padding:26px!important}.hero{padding-top:120px}}
+.big{white-space:nowrap;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(80px,14vw,200px);letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--line);will-change:transform}
+@media (max-width:760px){.nl{display:none}nav .pill{width:100%;justify-content:space-between;padding:7px 8px 7px 20px}.seg button{font-size:12px;padding:10px 2px}.area{padding:14px}.fc .rings{display:none}.mq,.bleed{margin:0 -20px}.wrap{padding:0 20px}.car{margin:34px -20px 0}.fl{position:static!important}.fc{padding:24px}.orb{width:240px;height:240px}.cc{width:280px;margin-left:-140px}.cst{height:450px}.tl{padding-left:40px}.dot{left:-33px}.pl{display:none}section{margin-top:110px}.jc{padding:22px!important}.studio{padding:26px!important}.hero{padding-top:120px}}
 @media (prefers-reduced-motion:reduce){.rv{transform:none}.hero .orb{animation-duration:30s,14s}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
@@ -113,7 +116,7 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
 <nav><div class="pill g">
 <a href="#top" class="disp" style="font-weight:700;font-size:16px;margin-right:10px">Hafeez</a>
 <a class="nl" href="#work">Work</a><a class="nl" href="#experience">Experience</a><a class="nl" href="#skills">Skills</a><a class="nl" href="#studio">Strophic</a><a class="nl" href="#contact">Contact</a>
-<button class="sw press" id="theme" role="switch" aria-checked="true" aria-label="Dark mode"><i></i></button>
+<button class="sw press" id="theme" role="switch" aria-checked="false" aria-label="Dark mode"><i></i></button>
 </div></nav>
 
 <div class="wrap" id="top">
@@ -176,10 +179,10 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
 
 <section>
 <div class="rv" style="display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end;justify-content:space-between;margin-bottom:34px">
-<div><div class="eyebrow">More work</div><h2 class="h2">Products and<br>client builds.</h2></div>
-<div class="seg g" id="seg"><i></i><button class="on" data-f="0">All</button><button data-f="1">Products</button><button data-f="2">Client work</button></div>
+<div><div class="eyebrow">Project catalogue</div><h2 class="h2">Everything<br>I have built.</h2></div>
+<div class="seg g" id="seg"><i></i><button class="on" data-f="0">All</button><button data-f="1">AI</button><button data-f="2">Products</button><button data-f="3">Platforms</button><button data-f="4">Client</button></div>
 </div>
-<div class="grid g2" id="proj"></div>
+<div class="grid g3" id="proj"></div>
 </section>
 
 <section id="experience">
@@ -211,7 +214,7 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
 </section>
 
 <section id="contact" style="text-align:center">
-<div style="overflow:hidden;margin:0 -28px"><div class="big" id="big">GET IN TOUCH · GET IN TOUCH · GET IN TOUCH</div></div>
+<div class="bleed"><div class="big" id="big">GET IN TOUCH · GET IN TOUCH · GET IN TOUCH</div></div>
 <h2 class="h2 rv" style="margin-top:34px;font-size:clamp(38px,5.4vw,66px)">Let's discuss your next<br>AI project.</h2>
 <p class="rv" style="margin:20px auto 0;font-size:18px;color:var(--mut);max-width:520px;line-height:1.55">Open to conversations about AI engineering roles and consulting engagements. I reply within one business day.</p>
 <div class="rv" style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:34px"><a class="btn btn-p press" href="mailto:hafeez@strophic.in">hafeez@strophic.in</a><a class="btn g press" href="https://github.com/Strophic-in" target="_blank" rel="noopener">GitHub</a><a class="btn g press" href="https://strophic.in" target="_blank" rel="noopener">Strophic</a></div>
@@ -268,21 +271,43 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
   ];
   var pipe = [['1', 'Ingest', 'Queue-based async processing with retry handling.'], ['2', 'Extract', 'Vendor, metadata, line items, taxes, POs and payment details.'], ['3', 'Score', 'Per-field confidence scoring and validation.'], ['4', 'Reconcile', 'Subtotal, tax, discount and grand total must agree.'], ['5', 'Route', 'Low-confidence records go to manual review.']];
   var projects = [
-    [1, 'Frameforge', 'F', gr('#b779ff', '#6a3cff'), 'Prompt to cinematic 3D video', 'An AI scene-coder writes a Three.js scene and an AI director reviews the rendered frames. Rendered headless with ffmpeg for Reels and Shorts.', ['Three.js', 'Hono', 'Postgres', 'Docker']],
-    [1, 'Content Corpus', 'C', gr('#ff6b8b', '#d83a7a'), 'AI-animated Shorts and Reels factory', 'Trend feeds become idea cards, scripts, narration and a captioned 9:16 reel, published to YouTube Shorts and Instagram. About ₹15 of GPU time per 40-second reel.', ['Next.js', 'ComfyUI', 'Whisper', 'Qdrant']],
-    [1, 'TrendCaster Studio', 'T', gr('#5fd0ff', '#2a7de1'), 'News to social video automation', 'Two-gate story selection, where the model may return nothing, then a single call writes the hook, caption and headline.', ['Python', 'Supabase', 'ffmpeg', 'Gemini']],
-    [1, 'VibeDB', 'V', gr('#7ee0ff', '#3b6bff'), 'Self-built managed Postgres platform', 'Hosts most Strophic backends, running on an Oracle Cloud ARM instance with Caddy and Docker.', ['Postgres', 'Docker', 'Caddy']],
-    [2, 'Vertics AI', 'V', gr('#8ee27a', '#2f9e5a'), 'Client build · 2026', 'A scroll-driven film marketing site, and Ledger UI: chat-driven bookkeeping where one sentence becomes a drafted journal entry, with GST handling and CA sign-off.', ['Next.js 16', 'Redux', 'shadcn']],
-    [2, 'Garage Pass', 'G', gr('#ffcf5a', '#e58a1f'), 'Client build · Oakland, US', 'A marketplace for renting garage bays, lifts and tools by the hour.', ['Next.js', 'Vercel']],
-    [2, 'FinFlow', 'F', gr('#c0a0ff', '#7a4cf0'), 'Jumbo Money · in development', 'An AI financial workspace demo.', ['TypeScript']],
-    [2, 'SmartLedger', 'S', gr('#6fe6c8', '#1f9d8c'), 'FinTan · waitlist site', 'A waitlist site for a freelancer personal-finance ledger.', ['TypeScript']],
-    [2, 'SNEKO', 'S', gr('#ff9a7a', '#e5503f'), 'Earlier client build', 'A food-delivery platform and admin dashboard with Firebase authentication (Gmail and phone OTP) and JWT sessions.', ['React', 'Node', 'Firebase']]
+    [1, 'OpenLead', 'O', gr('#ffb454', '#ff6b3d'), 'Agentic B2B lead intelligence', 'Discovers companies, verifies their sites, finds owners through Companies House, detects pain points with quoted evidence and scores deterministically. Every claim carries a source URL and verbatim excerpt.', ['Python', 'SearXNG', 'Overpass', 'Anthropic'], 'Built'],
+    [1, 'Glint', 'G', gr('#7ee0ff', '#3b6bff'), 'Real-time AI copilot for Windows', 'Listens to both sides of a call, reads the screen and streams answers into a non-focus overlay. Includes auth, metering, an AI gateway and Razorpay billing.', ['Tauri 2', 'Rust', 'Svelte 5', 'Fastify'], 'Beta'],
+    [2, 'Frameforge', 'F', gr('#b779ff', '#6a3cff'), 'Prompt to cinematic 3D video', 'An AI scene-coder writes a Three.js scene and an AI director reviews the rendered frames and sends fixes. Rendered headless with ffmpeg for Reels and Shorts.', ['Three.js', 'Hono', 'Postgres', 'Docker'], 'Beta'],
+    [2, 'Content Corpus', 'C', gr('#ff6b8b', '#d83a7a'), 'AI-animated Shorts and Reels factory', 'Trend feeds become idea cards, scripts, narration and a captioned 9:16 reel, published to YouTube Shorts and Instagram. About \u20b915 of GPU time per 40-second reel.', ['Next.js', 'ComfyUI', 'Whisper', 'Qdrant'], 'Beta'],
+    [2, 'TrendCaster Studio', 'T', gr('#5fd0ff', '#2a7de1'), 'News to social video automation', 'Two-gate story selection, where the model may return nothing, then one call writes the hook, caption and headline. Multi-user with an encrypted key vault and credits.', ['Python', 'Supabase', 'ffmpeg', 'Gemini'], 'Beta', 'https://trendcaster.studio.strophic.in'],
+    [2, 'Voicer', 'V', gr('#c0a0ff', '#7a4cf0'), 'Credit-metered text-to-speech SaaS', 'Atomic credit reservation, 90-second signed job tokens, streaming audio, and settlement on the actual characters with automatic refunds.', ['FastAPI', 'Kokoro-82M', 'Next.js', 'Supabase'], 'Beta', 'https://strophic.in/products/voicer'],
+    [2, 'HackerSim', 'H', gr('#34e0a1', '#0a9c8a'), 'Browser cryptography hacking game', 'Twelve missions covering Caesar, Vigen\u00e8re, XOR, SHA-256, MD5, RSA and Diffie-Hellman, with prompt-injection boss battles.', ['Vite', 'React', 'TypeScript', 'three.js'], 'Live', 'https://strophic.in/products/hackersim'],
+    [2, 'Santa Swap', 'S', gr('#ff6b8b', '#e5503f'), 'Secret Santa organiser', 'Fair matching with exclusions, QR sharing and a PWA install.', ['React', 'Vite', 'Supabase', 'Tailwind'], 'Live'],
+    [2, 'Pastebin', 'P', gr('#8ee27a', '#2f9e5a'), 'Public, unlisted and private pastes', 'Paste expiry and syntax highlighting.', ['Next.js', 'Prisma', 'Neon'], 'Live', 'https://pastebin.app.strophic.in'],
+    [2, 'Morphey / Warp Face', 'M', gr('#ff9a7a', '#e5503f'), 'On-device face replacement for Android', 'Real-time, offline-only, consent-based face replacement at 30 fps on a mid-range phone, with an AI-face export label.', ['Kotlin', 'Compose', 'MediaPipe', 'OpenGL ES'], 'Built'],
+    [2, 'Vyroniq', 'V', gr('#5fd0ff', '#2a7de1'), 'Personal investment portfolio manager', 'Allocation drift, concentration and sector look-through alerts, delivered by WhatsApp and email, with an AI assistant.', ['Python', 'FastAPI', 'Next.js'], 'Built'],
+    [3, 'VibeDB', 'V', gr('#7ee0ff', '#3b6bff'), 'Self-hosted Neon-style Postgres platform', 'A single Go binary control plane creates a database with owner and app roles in about a second. SCRAM and AES-256-GCM secrets, soft delete, storage limits and live metrics. Runs my own infrastructure.', ['Go', 'Postgres 18', 'PgBouncer'], 'Live'],
+    [3, 'Queue2Sale', 'Q', gr('#ffcf5a', '#e58a1f'), 'Booking, walk-in queue and funnel analytics', 'Multi-tenant platform for salons, clinics and restaurants. Forced Postgres row-level security, TOTP, a DST-correct availability engine, database-level double-booking prevention and cookieless analytics.', ['Postgres RLS', 'TOTP', 'RBAC'], 'Built'],
+    [3, 'AppointMe', 'A', gr('#6fe6c8', '#1f9d8c'), 'Multi-branch appointment platform', 'Appointment booking, walk-in queue and dine-in ordering across branches.', ['FastAPI', 'Next.js 16', 'Redis', 'arq'], 'Early stage'],
+    [3, 'Locare', 'L', gr('#b779ff', '#6a3cff'), 'Property, tenant and rent management', 'WhatsApp reminders and an audit trail, with forced row-level security on every table and five database roles, none able to bypass it.', ['FastAPI', 'Postgres', 'Next.js 16'], 'Early stage'],
+    [3, 'HealMem', 'H', gr('#ff6b8b', '#d83a7a'), 'AI health companion for Android', 'Coaching grounded in the user\u2019s own history, using Health Connect data and food logging from photo, voice or barcode. Per-user envelope encryption, so admins can never read health data.', ['Flutter', 'FastAPI', 'Qdrant'], 'Early stage'],
+    [4, 'Vertics AI', 'V', gr('#8ee27a', '#2f9e5a'), 'Client build \u00b7 2026', 'A scroll-driven film marketing site with a 240-frame canvas scrub, plus Ledger UI: chat-driven bookkeeping where a sentence becomes a drafted journal entry, with GST handling and CA sign-off.', ['Next.js 16', 'Redux', 'shadcn'], 'Live', 'https://strophic.in/work/vertics-ai'],
+    [4, 'Garage Pass', 'G', gr('#ffcf5a', '#e58a1f'), 'Client build \u00b7 Oakland, US', 'A marketplace for renting garage bays, lifts and tools by the hour.', ['Next.js', 'Vercel'], 'Live', 'https://garagepass.studio.strophic.in'],
+    [4, 'FinFlow', 'F', gr('#c0a0ff', '#7a4cf0'), 'Jumbo Money', 'An AI financial workspace demo.', ['TypeScript'], 'In development', 'https://finflow.studio.strophic.in'],
+    [4, 'SmartLedger', 'S', gr('#6fe6c8', '#1f9d8c'), 'FinTan \u00b7 waitlist site', 'A waitlist site for a freelancer personal-finance ledger.', ['TypeScript'], 'Live', 'https://smartledger.studio.strophic.in'],
+    [4, 'SNEKO', 'S', gr('#ff9a7a', '#e5503f'), 'Earlier client build', 'A food-delivery platform and admin dashboard with Firebase authentication (Gmail and phone OTP) and JWT sessions.', ['React', 'Node', 'Firebase'], 'Built']
   ];
   var jobs = [
-    ['Apr 2026 – Present', 'AI Engineer', 'RealPage, Inc. · Hyderabad', ['Built an AI OCR platform for enterprise Spend Management, covering architecture, backend, frontend, integrations and deployment.', 'Async, queue-based pipelines with retries process 10 to 20 thousand invoices a day at about 98 percent extraction accuracy.', 'Per-field confidence scoring routes low-confidence records to manual review; reconciliation checks subtotal, tax, discount and grand total.', 'NestJS services and a React UI, with line-item classification into standard spend categories.']],
-    ['Jun 2024 – Apr 2026', 'Senior Software Engineer, Agentic AI', 'ZerocodeHR · Hyderabad', ['Set up self-hosted AI infrastructure with the CTO: vLLM, vector databases and ingestion pipelines.', 'Shipped production RAG with LangChain, LlamaIndex and Qdrant, and agents for site building, reports and data modelling.', 'Built a company assistant on Gmail and Google Chat with Jira over MCP, plus guardrails for prompt injection and toxicity.', 'Docker-isolated data analysis agent producing Pandas and Plotly charts and LaTeX PDF reports; fine-tuned DeepSeek and Qwen for domain tasks.', 'Refactored three QA suites, cutting runtime from 2 hours to 1 hour.']],
-    ['Jan 2024 – Jun 2024', 'Full Stack Developer Intern', 'Xyenta Solutions · Hyderabad', ['Spring Boot REST APIs and a Flutter UI for a fintech app, plus contributions to the XFlow ETL tool.']],
-    ['Jun 2022 – Aug 2022', 'Web Developer Intern', 'Codecrux Web Technologies', ['Responsive websites in HTML, CSS, JavaScript, Webflow, WordPress, Bootstrap and Tailwind, with CI/CD fundamentals.']]
+    { when: 'Apr 2026 \u2013 Present', role: 'AI Engineer', org: 'RealPage, Inc. \u00b7 Hyderabad',
+      sum: 'I own the AI document-processing capability of the Spend Management platform end to end, from architecture and backend to the review UI, integrations and deployment.',
+      areas: [['Extraction pipeline', 'Async, queue-based processing turns invoices in many formats into structured data: vendor details, invoice metadata, line items, taxes, totals, purchase orders and payment information.'], ['Trust and review', 'Every extracted field carries a confidence score and passes validation. Low-confidence records go to a person for manual review instead of flowing downstream.'], ['Reconciliation', 'Automated checks make subtotal, tax, discount and grand total agree before a record is accepted.'], ['Classification', 'Line items are categorised into standard spend categories, so extracted invoices feed spend analytics directly.'], ['Platform integration', 'NestJS services and REST APIs connect the OCR platform to the Spend Management modules, with a React UI for review.'], ['Throughput', 'Queue-based processing with retry handling keeps volume steady at 10 to 20 thousand invoices a day.']],
+      out: ['10\u201320k invoices a day', '~98% extraction accuracy', 'Per-field confidence scoring'], st: ['NestJS', 'React', 'OCR', 'Queues', 'REST APIs'] },
+    { when: 'Jun 2024 \u2013 Apr 2026', role: 'Senior Software Engineer, Agentic AI', org: 'ZerocodeHR \u00b7 Hyderabad',
+      sum: 'Senior engineer for agentic AI, working directly with the CTO on infrastructure, retrieval and agent features, and on the quality engineering around them.',
+      areas: [['AI infrastructure and cost', 'Set up self-hosted AI infrastructure (vLLM, vector databases, ingestion pipelines) and routed suitable workloads to open-source models, cutting LLM inference cost by about 50 to 60 percent.'], ['Retrieval (RAG)', 'Production RAG with LangChain, LlamaIndex and Qdrant, covering ingestion, chunking, embeddings, retrieval and reranking.'], ['Agents', 'Agents for site building, report generation, data modelling and site automation, with page-context understanding, navigation help, data analysis and chart generation from grids. They reason over SQL, NoSQL and document data.'], ['Enterprise assistant', 'A company assistant on Gmail and Google Chat that creates, updates and reports on Jira tickets through MCP.'], ['Safety', 'Guardrails for prompt-injection protection, toxicity filtering and rate limiting.'], ['Data analysis agent', 'A Docker-isolated agent that turns CSV and Excel files into Pandas and Plotly analysis and LaTeX PDF reports.'], ['Model work', 'Fine-tuned DeepSeek and Qwen models for domain tasks.'], ['Observability and APIs', 'FastAPI services with Prometheus, Grafana Loki and MLflow for metrics, tracing and observability, and ML model APIs on AWS Lambda, API Gateway and IAM.'], ['Quality engineering', 'Refactored three Java, Selenium, TestNG and Spring Boot test suites, halving runtime from 2 hours to 1 hour and fixing 200+ test cases.']],
+      out: ['50\u201360% lower inference cost', 'QA suites: 2h to 1h', '200+ tests fixed'], st: ['vLLM', 'LangChain', 'LlamaIndex', 'Qdrant', 'FastAPI', 'MCP', 'AWS Lambda'] },
+    { when: 'Jan 2024 \u2013 Jun 2024', role: 'Full Stack Developer Intern', org: 'Xyenta Solutions \u00b7 Hyderabad',
+      sum: 'Internship on a fintech product, covering backend, mobile UI and data tooling.',
+      areas: [['Backend', 'Spring Boot REST APIs for a fintech application.'], ['Cross-platform UI', 'Flutter and Dart screens for the same product.'], ['Data tooling', 'Contributed to XFlow, an ETL data-flow tool.']], out: [], st: ['Spring Boot', 'Flutter', 'Dart'] },
+    { when: 'Jun 2022 \u2013 Aug 2022', role: 'Web Developer Intern', org: 'Codecrux Web Technologies',
+      sum: 'First professional role, building responsive websites.',
+      areas: [['Websites', 'Responsive sites in HTML, CSS, JavaScript, Webflow, WordPress, Bootstrap and Tailwind.'], ['Delivery', 'CI/CD fundamentals.']], out: [], st: ['HTML', 'CSS', 'JavaScript', 'WordPress'] }
   ];
   var edu = [['Education', 'B.Tech, Computer Science', 'The ICFAI University for Higher Education, 2020 to 2024. CGPA 9.55 out of 10.'], ['Publication', 'Early detection of mental depression', 'Neural network analysis paper presented at the ISDIA Dubai conference and published by Springer, January 2023.']];
   var skills = [
@@ -308,11 +333,12 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
     return '<div class="fl" style="top:' + (100 + i * 22) + 'px"><div class="g fc" data-tilt><div style="flex:1 1 400px;min-width:0"><div style="display:flex;align-items:center;gap:14px"><div class="ic" style="width:52px;height:52px;border-radius:15px;font-size:22px;background:' + f.g + '">' + f.ch + '</div><div><h3 class="disp" style="font-size:30px;letter-spacing:-.02em">' + f.n + '</h3><div style="font-size:14px;color:var(--mut);margin-top:2px">' + f.tag + '</div></div></div><ul class="pts" style="margin-top:24px">' + f.pts.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:24px">' + chips(f.st) + '</div></div><div class="rings"><div class="ring" style="width:280px;height:280px;border-style:dashed"></div><div class="ring" style="width:204px;height:204px;animation-direction:reverse;animation-duration:18s"></div><div class="ring" style="width:124px;height:124px;border:0;background:' + f.g + ';opacity:.55;filter:blur(18px)"></div><div style="position:relative;text-align:center"><div class="disp" style="font-size:42px;font-weight:700;letter-spacing:-.04em;line-height:1">' + f.big + '</div><div style="font-size:13px;color:var(--mut);margin-top:6px;max-width:150px">' + f.small + '</div></div></div></div></div>';
   }).join('');
   $('#pipe-g').innerHTML = pipe.map(function (p, i) { return rv('<div style="display:flex;justify-content:center"><div class="g" style="width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:\'Space Grotesk\';font-weight:700;font-size:20px">' + p[0] + '</div></div><div class="g lift" style="margin-top:18px;padding:22px;border-radius:28px;text-align:center"><h3 style="font-size:18px;font-weight:600">' + p[1] + '</h3><p style="margin-top:8px;font-size:14px;line-height:1.55;color:var(--mut)">' + p[2] + '</p></div>', i); }).join('');
+  var stc = { 'Live': '#34c97a', 'Beta': '#f0a030', 'Built': '#5b8cff', 'Early stage': '#9aa3b8', 'In development': '#f0a030' };
   var renderProj = function (f) {
-    $('#proj').innerHTML = projects.filter(function (p) { return !f || p[0] === f; }).map(function (p, i) { return rv('<div class="g lift" style="padding:28px;border-radius:34px;height:100%"><div style="display:flex;align-items:center;gap:16px"><div class="ic" style="width:54px;height:54px;border-radius:16px;font-size:23px;background:' + p[3] + '">' + p[2] + '</div><div style="min-width:0"><h3 style="font-size:21px;font-weight:600;letter-spacing:-.01em">' + p[1] + '</h3><div style="font-size:13px;color:var(--mut);margin-top:3px">' + p[4] + '</div></div></div><p style="margin-top:18px;font-size:15px;line-height:1.55;color:var(--mut)">' + p[5] + '</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:20px">' + chips(p[6], 'font-size:12px;padding:5px 12px') + '</div></div>', i); }).join('');
+    $('#proj').innerHTML = projects.filter(function (p) { return !f || p[0] === f; }).map(function (p, i) { return rv('<div class="g lift" style="padding:26px;border-radius:32px;height:100%;display:flex;flex-direction:column"><div style="display:flex;align-items:center;gap:14px"><div class="ic" style="width:50px;height:50px;border-radius:15px;font-size:21px;flex:0 0 50px;background:' + p[3] + '">' + p[2] + '</div><div style="min-width:0"><h3 style="font-size:19px;font-weight:600;letter-spacing:-.01em">' + p[1] + '</h3><div style="font-size:13px;color:var(--mut);margin-top:3px">' + p[4] + '</div></div></div><p style="margin-top:16px;font-size:14.5px;line-height:1.55;color:var(--mut)">' + p[5] + '</p><div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:18px">' + chips(p[6], 'font-size:12px;padding:4px 11px') + '</div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:18px"><span class="st" style="--c:' + (stc[p[7]] || '#888') + '">' + p[7] + '</span>' + (p[8] ? '<a class="vis" href="' + p[8] + '" target="_blank" rel="noopener">Visit \u2197</a>' : '') + '</div></div>', i % 3); }).join('');
     observe(document.querySelectorAll('#proj .rv'));
   };
-  $('#tl').insertAdjacentHTML('beforeend', jobs.map(function (j, i) { return rv('<div style="position:relative;margin-bottom:26px"><span class="dot"></span><div class="g lift jc" style="border-radius:34px;padding:30px 34px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline"><h3 style="font-size:22px;font-weight:600;letter-spacing:-.01em">' + j[1] + '</h3><span style="font-size:14px;font-weight:500;color:var(--mut)">' + j[0] + '</span></div><div style="font-size:15px;color:var(--mut);margin-top:4px">' + j[2] + '</div><ul class="pts" style="margin-top:16px">' + j[3].map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul></div></div>', 0); }).join(''));
+  $('#tl').insertAdjacentHTML('beforeend', jobs.map(function (j) { return rv('<div style="position:relative;margin-bottom:26px"><span class="dot"></span><div class="g jc" style="border-radius:34px;padding:34px"><div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;align-items:baseline"><h3 style="font-size:23px;font-weight:600;letter-spacing:-.01em">' + j.role + '</h3><span style="font-size:14px;font-weight:500;color:var(--mut)">' + j.when + '</span></div><div style="font-size:15px;color:var(--mut);margin-top:4px">' + j.org + '</div><p style="margin-top:16px;font-size:16px;line-height:1.6;max-width:760px">' + j.sum + '</p>' + (j.out.length ? '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:20px">' + j.out.map(function (o) { return '<span class="stat">' + o + '</span>'; }).join('') + '</div>' : '') + '<div class="grid g3" style="margin-top:22px;gap:12px">' + j.areas.map(function (a) { return '<div class="area"><h4>' + a[0] + '</h4><p>' + a[1] + '</p></div>'; }).join('') + '</div><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">' + chips(j.st) + '</div></div></div>', 0); }).join(''));
   $('#edu').innerHTML = edu.map(function (e, i) { return rv('<div class="g lift" style="border-radius:34px;padding:30px;height:100%"><div class="eyebrow" style="font-size:12px">' + e[0] + '</div><h3 style="margin-top:10px;font-size:21px;font-weight:600">' + e[1] + '</h3><p style="margin-top:8px;font-size:15px;line-height:1.55;color:var(--mut)">' + e[2] + '</p></div>', i); }).join('');
   $('#skl').innerHTML = skills.map(function (s, i) { return rv('<div class="g lift" style="padding:26px;border-radius:30px;height:100%"><h3 style="margin-bottom:16px;font-size:17px;font-weight:600">' + s[0] + '</h3><div style="display:flex;flex-wrap:wrap;gap:8px">' + chips(s[1]) + '</div></div>', i); }).join('');
   var row = function (a) { return a.concat(a).map(function (t) { return '<span class="chip g" style="padding:12px 22px;font-size:15px">' + t + '</span>'; }).join(''); };
@@ -352,7 +378,7 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
   window.addEventListener('resize', layout); layout();
 
   /* ---------- theme, tabs ---------- */
-  var th = $('#theme'); th.onclick = function () { var d = document.documentElement.getAttribute('data-theme') === 'dark'; document.documentElement.setAttribute('data-theme', d ? 'light' : 'dark'); th.setAttribute('aria-checked', d ? 'false' : 'true'); };
+  var th = $('#theme'); var root = document.documentElement; var sync = function () { var dk = root.getAttribute('data-theme') === 'dark'; th.setAttribute('aria-checked', dk ? 'true' : 'false'); var m = document.querySelector('meta[name=theme-color]'); if (m) m.setAttribute('content', dk ? '#070b1a' : '#e6ecff'); }; sync(); th.onclick = function () { var dk = root.getAttribute('data-theme') === 'dark'; root.setAttribute('data-theme', dk ? 'light' : 'dark'); try { localStorage.setItem('theme', dk ? 'light' : 'dark'); } catch (e) {} sync(); };
   var seg = $('#seg'); seg.onclick = function (e) { var f = e.target.getAttribute && e.target.getAttribute('data-f'); if (f === null || f === undefined) return; Array.prototype.forEach.call(seg.querySelectorAll('button'), function (b) { b.className = b.getAttribute('data-f') === f ? 'on' : ''; }); seg.querySelector('i').style.transform = 'translateX(' + (f * 100) + '%)'; renderProj(+f); };
 
   /* ---------- tilt + specular ---------- */
