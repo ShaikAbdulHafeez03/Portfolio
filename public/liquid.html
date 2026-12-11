@@ -50,6 +50,7 @@ header.hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap
 .hero h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(44px,6.2vw,82px);line-height:1.03;letter-spacing:-.04em;font-weight:700;margin-top:24px}
 .hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em}.hw>span{display:inline-block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i)*.08s + .15s)}
 @keyframes rise{from{transform:translateY(110%) rotate(5deg);opacity:0}to{transform:none;opacity:1}}
+.orb.photo{width:min(340px,80vw);height:min(430px,100vw);padding:0;display:block}.orb.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}.orb.photo::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),transparent 38%);pointer-events:none}
 .orb{width:330px;height:330px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(255,255,255,.34),rgba(255,255,255,.04));animation:mo 14s ease-in-out infinite,bob 7s ease-in-out infinite}
 @keyframes mo{0%,100%{border-radius:58% 42% 55% 45%/48% 58% 42% 52%}33%{border-radius:42% 58% 38% 62%/58% 42% 60% 40%}66%{border-radius:55% 45% 62% 38%/40% 55% 45% 60%}}
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
@@ -131,7 +132,7 @@ footer{margin-top:120px;padding:30px 0 110px;text-align:center;font-size:13px;co
 <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:34px"><a class="btn btn-p press" href="#work">View projects</a><a class="btn g press" href="#contact">Contact</a></div>
 </div>
 <div style="flex:1 1 380px;min-width:0;display:flex;justify-content:center;position:relative;height:440px;align-items:center">
-<div class="orb g" data-tilt><span class="disp" style="font-size:104px;font-weight:700;letter-spacing:-.05em">SH</span></div>
+<div class="orb g photo" data-tilt><img src="/hafeez.jpg" alt="Shaik Abdul Hafeez" width="900" height="1200" fetchpriority="high"></div>
 <div class="float" style="left:0;bottom:24px"><div class="g lift" style="padding:16px 20px;border-radius:24px"><div class="eyebrow" style="font-size:11px">Currently</div><div style="font-weight:600;margin-top:4px">AI Engineer, RealPage</div><div style="font-size:13px;color:var(--mut);margin-top:2px">Spend Management OCR</div></div></div>
 <div class="float" style="right:0;top:14px;animation-delay:-3s"><div class="g lift" style="padding:16px 20px;border-radius:24px"><div class="disp" style="font-size:34px;font-weight:700;line-height:1">~98%</div><div style="font-size:13px;color:var(--mut);margin-top:4px">extraction accuracy</div></div></div>
 </div>
