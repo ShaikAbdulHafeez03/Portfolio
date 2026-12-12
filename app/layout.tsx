@@ -11,6 +11,7 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll"
 import { Cursor } from "@/components/motion/cursor"
 import { Intro } from "@/components/motion/intro"
 import { MotionPrompt } from "@/components/motion/motion-prompt"
+import { PostHogProvider } from "@/components/posthog-provider"
 
 const display = Instrument_Serif({
   subsets: ["latin"],
@@ -90,6 +91,7 @@ export default function RootLayout({
         {children}
         <SiteFooter />
         <Analytics />
+        <PostHogProvider />
       </body>
     </html>
   )
